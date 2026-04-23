@@ -177,8 +177,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
    Completeness:
    - "Are error handling requirements defined for all API failure modes? [Gap]"
-   - "Are accessibility requirements specified for all interactive elements? [Completeness]"
-   - "Are mobile breakpoint requirements defined for responsive layouts? [Gap]"
+   - "Are accessibility requirements specified for all interactive elements? 
 
    Clarity:
    - "Is 'fast loading' quantified with specific timing thresholds? [Clarity, Spec §NFR-2]"
