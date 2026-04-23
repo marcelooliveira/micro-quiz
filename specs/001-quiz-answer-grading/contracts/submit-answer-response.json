@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SubmitAnswerResponse",
+  "description": "Response bodies for POST /answers",
+  "oneOf": [
+    {
+      "title": "Success (HTTP 200)",
+      "type": "object",
+      "required": ["studentId", "questionId", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "description": "Echo of the submitted student identifier"
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Echo of the submitted question identifier"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending"],
+          "description": "Always \"pending\" immediately after submission"
+        }
+      }
+    },
+    {
+      "title": "Validation Error (HTTP 400)",
+      "type": "object",
+      "required": ["error"],
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable description of the validation failure, e.g. \"Missing required field: answers\" or \"Invalid answers format: only letters and commas are allowed\""
+        }
+      }
+    }
+  ]
+}

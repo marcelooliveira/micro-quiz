@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SubmitAnswerRequest",
+  "description": "Request body for POST /answers — student quiz answer submission",
+  "type": "object",
+  "required": ["studentId", "questionId", "answers"],
+  "additionalProperties": false,
+  "properties": {
+    "studentId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque student identifier supplied by the caller"
+    },
+    "questionId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque question identifier supplied by the caller"
+    },
+    "answers": {
+      "type": "string",
+      "pattern": "^[a-zA-Z](,[a-zA-Z])*$",
+      "description": "Comma-separated answer letter(s), e.g. \"A\" or \"A,B\". Only letters and commas allowed."
+    }
+  }
+}
