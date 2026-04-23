@@ -137,3 +137,10 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# spec-kit: generated machinery (reinstallable via `specify init .`)
+# Commit: memory/, templates/, extensions.yml, init-options.json, integration.json
+# Commit: .github/agents/, .github/prompts/
+.specify/extensions/
+.specify/integrations/
+.specify/scripts/
